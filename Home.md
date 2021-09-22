@@ -42,6 +42,12 @@ Currently only 1 INCLUDE_ASM per C file. Mixing C with INCLUDE_ASM also results 
 
 # Decompilation Tools
 
+## splat
+
+Naive disassembly on `mkst/psx` branch.
+
+Data/Rodata disassembly is missing (needs little-endian as a minimum)
+
 ## asm-differ
 
 `asm-differ` can be used to diff the asm in realtime
