@@ -35,11 +35,6 @@ Z:\ESA\ESA\ASM\NONMATCHINGS\3F424\FUNC_8004EE24.ASM(123) : Error : Illegal addre
 sh $7, ($2)
 ```
 
-**INCLUDE_ASM:**
-
-Currently only 1 INCLUDE_ASM per C file. Mixing C with INCLUDE_ASM also results in a mismatch.
-
-
 # Decompilation Tools
 
 ## splat
@@ -58,8 +53,35 @@ python3 tools/asm-differ/diff.py -mwo3 func_DEADBEEF
 
 ## decomp-permuter
 
-TODO: 2-stage compile needs handling, as does little-endian, r3000 arch etc.
+Permuter works out of the box.
 
+**Import:**
+```sh
+root@0866e9158e8e:/esa# python3 tools/decomp-permuter/import.py esa/src/51374.c esa/asm/nonmatchings/51374/func_80061688.s 
+Function name: func_80061688
+Compiler: cpp -P -undef -Wall -lang-c -Dmips -D__GNUC__=2 -D__OPTIMIZE__ -D__mips__ -D__mips -Dpsx -D__psx__ -D__psx -D_PSYQ -D__EXTENSIONS__ -D_MIPSEL -D__CHAR_UNSIGNED__ -D_LANGUAGE_C -DLANGUAGE_C -Iinclude -DPERMUTER '|' unix2dos '|' wine tools/psyq/4.6/CC1PSX.EXE -quiet -G0 -Wall -O2 '|' mips-elf-as -EL -march=r3000 -mtune=r3000 -Iinclude {input} -o {output}
+Assembler: mips-linux-gnu-as -march=vr4300 -mabi=32 {input} -o {output}
+Preserving no macros. Use --preserve-macros='<regex>' to override.
+stdin: In function `func_80061688':
+stdin:45: warning: implicit declaration of function `func_8007C444'
+
+Done. Imported into nonmatchings/func_80061688
+```
+
+**Permute:**
+```sh
+root@0866e9158e8e:/esa# python3 tools/decomp-permuter/permuter.py nonmatchings/func_80061688/ --best-only -j3
+Loading...
+nonmatchings/func_80061688/base.c (func_80061688)
+No perm macros found. Defaulting to randomization.
+Will try 1 different base sources.
+stdin: In function `func_80061688':
+stdin:44: warning: implicit declaration of function `func_8007C444'
+
+[func_80061688] base score = 80
+iteration 153, 0 errors, score = 510 
+
+```
 
 # Game Info
 
