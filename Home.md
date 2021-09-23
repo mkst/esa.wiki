@@ -18,22 +18,6 @@ Firstly, there are a number of instructions that aren't correctly disassembled b
 
 These should be translated to the GTE macros and/or assembled via `ASPSX.EXE` rather than the MIPS `as` binary.
 
-**Incorrect ASM:**
-
-For example:
-```
-wine CCPSX.EXE -c -G 0 -Wall -O2 -Iinclude esa/src/3F424.c -o build/esa/src/3F424.c.obj
-Z:\ESA\ESA\ASM\NONMATCHINGS\3F424\FUNC_8004EE24.ASM(23) : Error : Illegal addressing mode
-lh $10, ($2)
-Z:\ESA\ESA\ASM\NONMATCHINGS\3F424\FUNC_8004EE24.ASM(39) : Error : Illegal addressing mode
-lh $2, ($7)
-Z:\ESA\ESA\ASM\NONMATCHINGS\3F424\FUNC_8004EE24.ASM(73) : Error : Illegal addressing mode
-lh $10, ($2)
-Z:\ESA\ESA\ASM\NONMATCHINGS\3F424\FUNC_8004EE24.ASM(89) : Error : Illegal addressing mode
-lh $2, ($3)
-Z:\ESA\ESA\ASM\NONMATCHINGS\3F424\FUNC_8004EE24.ASM(123) : Error : Illegal addressing mode
-sh $7, ($2)
-```
 
 # Decompilation Tools
 
