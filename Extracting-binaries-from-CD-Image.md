@@ -14,7 +14,7 @@ bchunk esa.bin esa.cue esa.iso
 Mount `esa.iso`
 ```
 mkdir -p esa/
-sudo mount esa.iso01.iso esa/
+sudo mount -t iso9660 esa.iso01.iso esa/ -o loop
 ```
 Copy required files to current directory
 ```
